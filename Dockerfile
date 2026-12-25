@@ -1,6 +1,7 @@
 # İnternette (ör. Render) çalıştırmak için. XAMPP'ta kullanılmaz.
 FROM php:8.2-apache
-RUN a2enmod rewrite
+RUN a2enmod rewrite \
+    && groupadd -g 1000 gizli && usermod -aG gizli www-data
 COPY . /var/www/html/
 RUN rm -f /var/www/html/Dockerfile && chown -R www-data:www-data /var/www/html/veri
 # Sunucu hangi portu verirse Apache o portu dinler
