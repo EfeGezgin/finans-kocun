@@ -2,4 +2,6 @@
 RewriteEngine On
 RewriteRule ^api/(?!index\.php$).+ api/index.php [QSA,L]
 RewriteRule ^FinansKocun\.mobileconfig$ api/index.php [QSA,L]
+# Kurulum ve aktarım dosyaları tarayıcıdan açılamaz
+RewriteRule (^|/)(Dockerfile|\.dockerignore|.*aktarim\.json)$ - [F,L]
 Options -Indexes

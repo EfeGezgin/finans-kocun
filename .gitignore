@@ -3,3 +3,4 @@ veri/*
 !veri/.htaccess
 uygulama/gizli.php
 .env
+*aktarim.json
