@@ -1,4 +1,4 @@
-const CACHE_NAME = 'finanskocun-php-v2';
+const CACHE_NAME = 'finanskocun-php-v3';
 const STATIC_ASSETS = [
   './',
   'manifest.json',

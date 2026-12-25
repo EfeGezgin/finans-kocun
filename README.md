@@ -15,7 +15,7 @@ Python/FastAPI ile yazılmış sunucu tarafı framework kullanmadan PHP'ye taş�
 - Akıllı algılama: "Kahveye 120 lira verdim" cümlesinden kayıt
 - Kategori bütçeleri, abonelik avcısı, harcama psikolojisi, kişisel enflasyon
 - Finans koçu ve finansal sağlık puanı
-- Yönetici paneli, paketler (deneme amaçlıdır, gerçek ödeme almaz), PWA kurulumu, QR kod
+- Yönetici paneli, PWA kurulumu, QR kod
 
 ## Kurulum (XAMPP)
 

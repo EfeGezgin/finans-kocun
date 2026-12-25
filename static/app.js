@@ -518,20 +518,6 @@ function initAutoSyncListeners() {
 function updateAuthUI() {
   const badgeContainer = document.getElementById('user-auth-badge');
   const navAdmin = document.getElementById('nav-admin');
-  const sidebarPlanBadge = document.getElementById('sidebar-plan-badge');
-
-  const currentPlan = (currentUser?.plan || 'free').toLowerCase();
-
-  if (sidebarPlanBadge) {
-    sidebarPlanBadge.textContent = currentPlan.toUpperCase();
-    if (currentPlan === 'vip') {
-      sidebarPlanBadge.className = 'text-[9px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.5 rounded-md font-mono font-bold tracking-wider uppercase';
-    } else if (currentPlan === 'pro') {
-      sidebarPlanBadge.className = 'text-[9px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded-md font-mono font-bold tracking-wider uppercase';
-    } else {
-      sidebarPlanBadge.className = 'text-[9px] bg-white/10 text-gray-400 border border-white/10 px-1.5 py-0.5 rounded-md font-mono font-bold tracking-wider uppercase';
-    }
-  }
 
   if (navAdmin) {
     if (currentUser && currentUser.is_admin) {
@@ -544,15 +530,6 @@ function updateAuthUI() {
   if (!badgeContainer) return;
 
   if (currentUser) {
-    let planTag = '';
-    if (currentPlan === 'vip') {
-      planTag = `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-bold border border-amber-500/30 font-mono">👑 VIP</span>`;
-    } else if (currentPlan === 'pro') {
-      planTag = `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold border border-emerald-500/30 font-mono">⭐ PRO</span>`;
-    } else {
-      planTag = `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-white/10 text-gray-300 text-[9px] font-semibold border border-white/10 font-mono">FREE</span>`;
-    }
-
     const adminTag = currentUser.is_admin 
       ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-bold border border-amber-500/30">ADMİN</span>` 
       : '';
@@ -565,14 +542,10 @@ function updateAuthUI() {
         <div class="hidden sm:block text-left">
           <div class="flex items-center">
             <span class="font-bold text-white block text-[11px] leading-tight">${currentUser.full_name}</span>
-            ${planTag}
             ${adminTag}
           </div>
           <span class="text-[9px] text-gray-400 block leading-none">${currentUser.email}</span>
         </div>
-        <button onclick="openPricingModal()" title="Paketimi Yükselt" class="ml-1 p-1 text-amber-400/80 hover:text-amber-300 transition">
-          <i data-lucide="crown" class="w-3.5 h-3.5"></i>
-        </button>
         <button onclick="handleZeroResetConfirm()" title="Tüm rakamları sıfırla" class="p-1 text-gray-400 hover:text-amber-400 transition">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
         </button>
@@ -3271,159 +3244,6 @@ function triggerPwaPrompt() {
     deferredPrompt = null;
   } else {
     showToast('Tarayıcınızın adres çubuğundaki yükleme simgesine tıklayabilirsiniz.', 'ℹ️');
-  }
-}
-
-// ==========================================
-// COMMERCIAL PRICING & SUBSCRIPTION (SAAS)
-// ==========================================
-function openPricingModal() {
-  const currentPlan = (currentUser?.plan || 'free').toLowerCase();
-  
-  const btnFree = document.getElementById('btn-select-free');
-  const btnPro = document.getElementById('btn-select-pro');
-  const btnVip = document.getElementById('btn-select-vip');
-
-  if (btnFree) {
-    if (currentPlan === 'free') {
-      btnFree.textContent = 'Mevcut Planınız (Aktif)';
-      btnFree.className = 'w-full py-2.5 rounded-xl font-bold text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 cursor-default';
-    } else {
-      btnFree.textContent = 'Başlangıç Planına Dön';
-      btnFree.className = 'w-full py-2.5 rounded-xl font-semibold text-xs bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition';
-    }
-  }
-
-  if (btnPro) {
-    if (currentPlan === 'pro') {
-      btnPro.textContent = 'Mevcut Planınız (Aktif PRO)';
-      btnPro.className = 'w-full py-2.5 rounded-xl font-bold text-xs bg-emerald-500/30 text-emerald-300 border border-emerald-500/50 cursor-default shadow-lg';
-    } else {
-      btnPro.textContent = "Hemen PRO'ya Geç (99 ₺)";
-      btnPro.className = 'w-full py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-emerald-500 to-indigo-600 hover:from-emerald-400 hover:to-indigo-500 text-white shadow-lg shadow-indigo-500/25 transition-all';
-    }
-  }
-
-  if (btnVip) {
-    if (currentPlan === 'vip') {
-      btnVip.textContent = 'Mevcut Planınız (Aktif VIP)';
-      btnVip.className = 'w-full py-2.5 rounded-xl font-bold text-xs bg-amber-500/30 text-amber-300 border border-amber-500/50 cursor-default shadow-lg';
-    } else {
-      btnVip.textContent = 'Yıllık VIP Avantajı (799 ₺)';
-      btnVip.className = 'w-full py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white shadow-lg shadow-amber-500/20 transition-all';
-    }
-  }
-
-  openModal('modal-pricing');
-}
-
-function startCheckout(tier, planName, price) {
-  if (!currentUser) {
-    closeModal('modal-pricing');
-    showToast('Öncelikle giriş yapmanız veya kayıt olmanız gerekmektedir.', '🔒');
-    openModal('modal-auth');
-    return;
-  }
-
-  document.getElementById('checkout-tier').value = tier;
-  document.getElementById('checkout-plan-title').textContent = `${planName} • ${price} ₺`;
-  document.getElementById('checkout-summary-name').textContent = planName;
-  document.getElementById('checkout-summary-price').textContent = `${price} ₺`;
-  
-  const cardHolderInput = document.getElementById('checkout-cardholder');
-  if (cardHolderInput && currentUser.full_name) {
-    cardHolderInput.value = currentUser.full_name;
-  }
-
-  closeModal('modal-pricing');
-  openModal('modal-checkout');
-}
-
-function formatCardNumber(input) {
-  let val = input.value.replace(/\D/g, '');
-  let formatted = '';
-  for (let i = 0; i < val.length; i++) {
-    if (i > 0 && i % 4 === 0) formatted += ' ';
-    formatted += val[i];
-  }
-  input.value = formatted.substring(0, 19);
-}
-
-function formatExpiry(input) {
-  let val = input.value.replace(/\D/g, '');
-  if (val.length >= 2) {
-    input.value = val.substring(0, 2) + '/' + val.substring(2, 4);
-  } else {
-    input.value = val;
-  }
-}
-
-async function selectFreePlan() {
-  const currentPlan = (currentUser?.plan || 'free').toLowerCase();
-  if (currentPlan === 'free') {
-    showToast('Zaten ücretsiz Başlangıç paketindesiniz.', 'ℹ️');
-    return;
-  }
-  if (!confirm('Planınızı ücretsiz Başlangıç seviyesine düşürmek istediğinize emin misiniz?')) {
-    return;
-  }
-  try {
-    const res = await authFetch(`${API_BASE}/auth/upgrade-plan`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ plan: 'free' })
-    });
-    if (res.ok) {
-      const updatedUser = await res.json();
-      currentUser = updatedUser;
-      localStorage.setItem('smartfin_user', JSON.stringify(currentUser));
-      updateAuthUI();
-      closeModal('modal-pricing');
-      showToast('Planınız Başlangıç olarak güncellendi.', 'ℹ️');
-    }
-  } catch (err) {
-    showToast('Plan güncellenirken hata oluştu', '⚠️');
-  }
-}
-
-async function handleCheckoutSubmit(event) {
-  event.preventDefault();
-  const tier = document.getElementById('checkout-tier').value;
-  const submitBtn = document.getElementById('btn-submit-payment');
-  const submitBtnText = document.getElementById('btn-submit-payment-text');
-
-  if (submitBtn) submitBtn.disabled = true;
-  if (submitBtnText) submitBtnText.textContent = '3D Secure Doğrulanıyor...';
-
-  try {
-    await new Promise(r => setTimeout(r, 650));
-
-    const res = await authFetch(`${API_BASE}/auth/upgrade-plan`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ plan: tier })
-    });
-
-    if (res.ok) {
-      const updatedUser = await res.json();
-      currentUser = updatedUser;
-      localStorage.setItem('smartfin_user', JSON.stringify(currentUser));
-      updateAuthUI();
-      closeModal('modal-checkout');
-      
-      const planTitle = tier === 'vip' ? 'VIP Yıllık' : 'PRO Aylık';
-      showToast(`🎉 Tebrikler! ${planTitle} paketiniz başarıyla aktif edildi!`, '✨');
-      await refreshAllData();
-    } else {
-      const err = await res.json();
-      showToast(err.detail || 'Ödeme işlenemedi, lütfen tekrar deneyin', '⚠️');
-    }
-  } catch (err) {
-    console.error('Checkout error:', err);
-    showToast('Ödeme sunucusuna bağlanılamadı', '⚠️');
-  } finally {
-    if (submitBtn) submitBtn.disabled = false;
-    if (submitBtnText) submitBtnText.textContent = 'Güvenli Öde ve Anında Aktifleştir';
   }
 }
 

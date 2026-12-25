@@ -19,9 +19,8 @@ function oturumBaslat()
 
 function kullaniciCevabi($u)
 {
-    $yonetici = (bool)$u['is_admin'];
-    return ['id' => $u['id'], 'email' => $u['email'], 'full_name' => $u['full_name'], 'is_admin' => $yonetici,
-            'plan' => $u['plan'] ?: ($yonetici ? 'vip' : 'free'), 'created_at' => $u['created_at']];
+    return ['id' => $u['id'], 'email' => $u['email'], 'full_name' => $u['full_name'], 'is_admin' => (bool)$u['is_admin'],
+            'created_at' => $u['created_at']];
 }
 
 // Giriş yapan kullanıcı; giriş yoksa null
@@ -82,9 +81,8 @@ function kullaniciOlustur($eposta, $sifre, $ad)
     if (bul('users', ['email' => $eposta])) {
         hata(400, 'Bu e-posta adresi zaten kayıtlı.');
     }
-    $yonetici = $eposta === YONETICI_EPOSTA;
     return ekle('users', ['email' => $eposta, 'password_hash' => password_hash($sifre, PASSWORD_DEFAULT), 'full_name' => $ad,
-        'is_admin' => $yonetici ? 1 : 0, 'plan' => $yonetici ? 'vip' : 'free']);
+        'is_admin' => $eposta === YONETICI_EPOSTA ? 1 : 0]);
 }
 
 function kayitOl($g)
@@ -138,13 +136,6 @@ function cikisYap()
     $_SESSION = [];
     session_destroy();
     return ['success' => true, 'message' => 'Çıkış yapıldı'];
-}
-
-function planDegistir($g, $u)
-{
-    $plan = secimAl($g, 'plan', 'Paket', ['free', 'pro', 'vip']);
-    guncelle('users', ['id' => $u['id']], ['plan' => $plan]);
-    return aktifKullanici();
 }
 
 function verileriSifirla($u)

@@ -21,7 +21,6 @@ $adresler = [
     ['POST', 'auth/demo', 'acik', fn() => misafirGirisi()],
     ['POST', 'auth/logout', 'acik', fn() => cikisYap()],
     ['GET', 'auth/me', 'giris', fn($g, $u) => $u],
-    ['POST', 'auth/upgrade-plan', 'giris', fn($g, $u) => planDegistir($g, $u)],
     ['POST', 'auth/reset-data', 'giris', fn($g, $u) => verileriSifirla($u)],
 
     ['GET', 'banks', 'acik', fn() => BANKALAR],
