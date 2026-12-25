@@ -4,9 +4,14 @@ date_default_timezone_set('Europe/Istanbul');
 ini_set('serialize_precision', '-1'); // JSON'da 0.1 sayısı 0.1000000000000000055 olmasın
 ini_set('display_errors', '0');       // Hata ayrıntısı kullanıcıya değil sunucu günlüğüne yazılır
 
+if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') {
+    $_SERVER['HTTPS'] = 'on'; // İnternetteki sunucuda https bağlantısı vekil sunucuda sonlanır
+}
+
 define('VERI_KLASORU', dirname(__DIR__) . '/veri');
 
 // Bu e-posta ile kayıt olan hesap yönetici (admin) olur. Gerçek adres gizli.php içinde verilir.
+define('AKTARIM_DOSYASI', gizliAyar('AKTARIM_DOSYASI')); // Önceki sürümden gelen kayıtlar, ilk kurulumda eklenir
 define('YONETICI_EPOSTA', gizliAyar('YONETICI_EPOSTA') ?: 'yonetici@finanskocun.com');
 
 // İsteğe bağlı anahtarlar: uygulama/gizli.php (depoya yüklenmez) veya ortam değişkeni.

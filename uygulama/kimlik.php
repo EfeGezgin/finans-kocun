@@ -98,13 +98,23 @@ function kayitOl($g)
     return oturumAc(toplu(fn() => kullaniciOlustur($eposta, $sifre, $ad)));
 }
 
+// Önceki sürüm şifreleri SHA-256 ile saklıyordu. O değerler aktarılırken ayrıca password_hash'ten geçirildi;
+// bu yüzden aktarılan hesapta önce girilen şifrenin SHA-256'sı alınır.
+function girilenSifre($u, $sifre)
+{
+    return empty($u['eski_hash']) ? $sifre : hash('sha256', 'smartfin_salt_2026' . $sifre);
+}
+
 function girisYap($g)
 {
     $eposta = epostaAl($g);
     $sifre = sifreAl($g);
     $u = bul('users', ['email' => $eposta]);
-    if (!$u || !password_verify($sifre, $u['password_hash'])) {
+    if (!$u || !password_verify(girilenSifre($u, $sifre), $u['password_hash'])) {
         hata(400, 'E-posta veya şifre hatalı.');
+    }
+    if (!empty($u['eski_hash'])) { // İlk girişte hash yenilenir
+        guncelle('users', ['id' => $u['id']], ['password_hash' => password_hash($sifre, PASSWORD_DEFAULT), 'eski_hash' => 0]);
     }
     return oturumAc($u['id']);
 }

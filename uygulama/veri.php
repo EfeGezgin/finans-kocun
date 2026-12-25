@@ -7,7 +7,7 @@
 
 // Dosya => alanlar ve varsayılan değerleri (0.0 olanlar ondalıklı sayıdır)
 const TABLOLAR = [
-    'users' => ['email' => '', 'password_hash' => '', 'full_name' => '', 'is_admin' => 0, 'plan' => 'free', 'created_at' => null],
+    'users' => ['email' => '', 'password_hash' => '', 'full_name' => '', 'is_admin' => 0, 'plan' => 'free', 'eski_hash' => 0, 'created_at' => null],
     'accounts' => ['user_id' => 0, 'name' => '', 'type' => '', 'currency' => 'TRY', 'balance' => 0.0, 'exchange_rate' => 1.0, 'is_active_cash' => 1,
         'bank_name' => null, 'bank_code' => null, 'account_number' => null, 'color' => null, 'icon' => null, 'updated_at' => null],
     'credit_cards' => ['user_id' => 0, 'bank_name' => '', 'bank_code' => null, 'card_name' => '', 'total_limit' => 0.0, 'current_debt' => 0.0,
@@ -246,6 +246,26 @@ function veriVarMi()
     return false;
 }
 
+// Önceki sürümden aktarılan kayıtları ekler: { "users": [ ... ], "accounts": [ ... ] }. id'leri 1000'den başlar,
+// böylece deneme hesabının kayıtlarıyla çakışmaz.
+function aktar($dosya)
+{
+    global $DEPO;
+    $gelen = json_decode((string)@file_get_contents($dosya), true);
+    if (!is_array($gelen)) {
+        throw new VeriHatasi('aktarım dosyası okunamadı');
+    }
+    foreach (TABLOLAR as $ad => $alanlar) {
+        $t = &tablo($ad);
+        foreach ($gelen[$ad] ?? [] as $kayit) {
+            $t['kayitlar'][] = ['id' => $kayit['id']] + array_replace($alanlar, array_intersect_key($kayit, $alanlar));
+            $t['son_id'] = max($t['son_id'], $kayit['id']);
+        }
+        $DEPO['degisen'][$ad] = true;
+        unset($t);
+    }
+}
+
 // Hiç veri dosyası yoksa (yalnızca ilk açılışta) dosyaları ve deneme hesabını oluşturur.
 function ilkKurulum()
 {
@@ -263,5 +283,8 @@ function ilkKurulum()
         }
         require_once __DIR__ . '/ornek_veri.php';
         denemeHesabiKur();
+        if (AKTARIM_DOSYASI !== '') {
+            aktar(AKTARIM_DOSYASI);
+        }
     });
 }

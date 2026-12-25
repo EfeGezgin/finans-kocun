@@ -97,6 +97,11 @@ silinen kaydın id'si yeniden kullanılmaz. Dosya bozulursa uygulama hata göste
 ```
 
 
+## İnternette yayınlama (isteğe bağlı)
+
+`Dockerfile`, uygulamayı Render gibi PHP çalıştıran bir sunucuda açmak içindir; XAMPP'ta kullanılmaz. Ücretsiz sunucu yeniden
+başladığında JSON dosyaları başlangıç haline döner. `AKTARIM_DOSYASI` ayarı verilirse önceki sürümün kayıtları da yüklenir.
+
 ## Bilinen eksikler
 
 - Parola sıfırlama yoktur.
