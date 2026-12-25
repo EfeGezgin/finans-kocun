@@ -1,0 +1,5 @@
+# Çalışırken oluşan veri dosyaları, oturumlar ve gizli ayarlar depoya yüklenmez
+veri/*
+!veri/.htaccess
+uygulama/gizli.php
+.env

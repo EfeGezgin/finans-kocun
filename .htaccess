@@ -1,0 +1,5 @@
+# /api/... isteklerinin hepsini tek PHP dosyasına yönlendirir.
+RewriteEngine On
+RewriteRule ^api/(?!index\.php$).+ api/index.php [QSA,L]
+RewriteRule ^FinansKocun\.mobileconfig$ api/index.php [QSA,L]
+Options -Indexes
